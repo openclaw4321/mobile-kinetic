@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Kinetic — Kinetic Art Mobiles</title>
+<meta name="description" content="Handcrafted kinetic art mobiles inspired by Calder. Sculptural balance, effortless motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#FAFAF8;--black:#1A1A1A;--cream:#F5F0EB;
+  --terracotta:#C4654A;--teal:#2A9D8F;--mustard:#E9C46A;
+  --gray:#6B6B6B;--light-gray:#E0DCD7;
+  --font-heading:'Montserrat',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--black);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(250,250,248,.95);backdrop-filter:blur(10px);box-shadow:0 1px 20px rgba(0,0,0,.06)}
+nav .logo{font-family:var(--font-heading);font-size:1.15rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+nav .logo span{color:var(--terracotta)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{font-size:.85rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase;opacity:.7;transition:opacity .3s}
+nav ul a:hover{opacity:1}
+nav .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+nav .menu-toggle span{width:24px;height:2px;background:var(--black);transition:transform .3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--white) 0%,var(--cream) 100%)}
+.hero-content{max-width:700px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;margin-bottom:1.25rem;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--terracotta)}
+.hero p{font-size:1.15rem;color:var(--gray);max-width:520px;margin:0 auto 2.5rem;font-weight:300}
+.btn{display:inline-block;padding:.9rem 2.4rem;border-radius:50px;font-family:var(--font-heading);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .35s}
+.btn-primary{background:var(--black);color:var(--white)}
+.btn-primary:hover{background:var(--terracotta);transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,101,74,.25)}
+.btn-outline{border:2px solid var(--black);color:var(--black);margin-left:1rem}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+
+/* FLOATING SHAPES */
+.shapes{position:absolute;inset:0;pointer-events:none;z-index:1}
+.shape{position:absolute;border-radius:50%;opacity:.12}
+.shape-1{width:350px;height:350px;background:var(--terracotta);top:-80px;right:-60px;animation:float1 8s ease-in-out infinite}
+.shape-2{width:200px;height:200px;background:var(--teal);bottom:10%;left:-40px;animation:float2 10s ease-in-out infinite}
+.shape-3{width:120px;height:120px;background:var(--mustard);top:30%;left:15%;animation:float3 7s ease-in-out infinite}
+.shape-4{width:80px;height:80px;background:var(--teal);bottom:20%;right:10%;animation:float1 9s ease-in-out infinite reverse}
+
+/* MOBILE WIRE SVG */
+.mobile-art{position:absolute;right:5%;top:15%;width:180px;opacity:.18;animation:sway 6s ease-in-out infinite;transform-origin:top center;z-index:1}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-20px)}}
+@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,-25px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.75rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem}
+.section-subtitle{font-size:1.05rem;color:var(--gray);max-width:560px;font-weight:300}
+.container{max-width:1200px;margin:0 auto}
+
+/* ABOUT */
+.about{background:var(--cream)}
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-visual{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.about-visual .ring{position:absolute;border:2px solid var(--light-gray);border-radius:50%;animation:spin 20s linear infinite}
+.ring-1{width:300px;height:300px}
+.ring-2{width:220px;height:220px;animation-direction:reverse!important;animation-duration:15s!important}
+.ring-3{width:140px;height:140px}
+.about-visual .dot{position:absolute;width:14px;height:14px;border-radius:50%}
+.dot-1{background:var(--terracotta);top:20%;right:25%;animation:float3 4s ease-in-out infinite}
+.dot-2{background:var(--teal);bottom:25%;left:20%;animation:float1 5s ease-in-out infinite}
+.dot-3{background:var(--mustard);top:55%;right:15%;animation:float2 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-text .section-subtitle{margin-bottom:1.5rem}
+.about-text p{color:var(--gray);font-weight:300;line-height:1.8}
+
+/* COLLECTION */
+.collection{text-align:center}
+.collection .section-subtitle{margin:0 auto 3rem}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.product-card{background:var(--cream);border-radius:16px;overflow:hidden;transition:transform .4s,box-shadow .4s;cursor:pointer}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.product-img{height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img svg{width:120px;height:120px;opacity:.6;transition:transform .6s}
+.product-card:hover .product-img svg{transform:scale(1.1) rotate(5deg)}
+.product-info{padding:1.5rem}
+.product-name{font-family:var(--font-heading);font-size:1.15rem;font-weight:600;margin-bottom:.35rem}
+.product-desc{font-size:.85rem;color:var(--gray);margin-bottom:.75rem;font-weight:300}
+.product-price{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--terracotta)}
+
+/* HOW IT WORKS */
+.how{background:var(--black);color:var(--white)}
+.how .section-label{color:var(--mustard)}
+.how .section-subtitle{color:rgba(255,255,255,.5)}
+.how .container{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem}
+.step-num{font-family:var(--font-heading);font-size:3.5rem;font-weight:700;opacity:.15;margin-bottom:.5rem}
+.step h3{font-size:1.15rem;margin-bottom:.6rem}
+.step p{font-size:.9rem;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7}
+.step-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:2px solid rgba(255,255,255,.15)}
+.step-icon svg{width:24px;height:24px;stroke:var(--mustard);fill:none;stroke-width:1.5}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--cream)}
+.testimonials .container{text-align:center}
+.testimonials .section-subtitle{margin:0 auto 3rem}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.review{background:var(--white);border-radius:16px;padding:2rem;text-align:left;transition:transform .3s}
+.review:hover{transform:translateY(-4px)}
+.review .stars{color:var(--mustard);font-size:1rem;margin-bottom:1rem;letter-spacing:2px}
+.review p{font-size:.95rem;color:var(--gray);font-weight:300;line-height:1.8;margin-bottom:1.25rem;font-style:italic}
+.review-author{font-family:var(--font-heading);font-weight:600;font-size:.85rem}
+.review-loc{font-size:.78rem;color:var(--gray);font-weight:300}
+
+/* FOOTER / NEWSLETTER */
+footer{background:var(--black);color:var(--white);padding:5rem 2rem 2rem;text-align:center}
+footer .section-label{color:var(--teal)}
+footer .section-title{color:var(--white)}
+footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
+.newsletter-form{display:flex;max-width:460px;margin:0 auto 3rem;gap:.75rem}
+.newsletter-form input{flex:1;padding:.85rem 1.25rem;border:1px solid rgba(255,255,255,.15);border-radius:50px;background:rgba(255,255,255,.05);color:var(--white);font-family:var(--font-body);font-size:.9rem;outline:none;transition:border .3s}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.3)}
+.newsletter-form input:focus{border-color:var(--teal)}
+.newsletter-form button{padding:.85rem 2rem;border:none;border-radius:50px;background:var(--teal);color:var(--white);font-family:var(--font-heading);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .3s}
+.newsletter-form button:hover{background:var(--terracotta);transform:translateY(-2px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;margin-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.3)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,.3);transition:color .3s}
+.footer-links a:hover{color:var(--white)}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .products,.steps,.reviews{grid-template-columns:1fr 1fr}
+  .about .container{grid-template-columns:1fr}
+  .about-visual{height:280px}
+}
+@media(max-width:640px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,250,248,.98);flex-direction:column;padding:1.5rem 2rem;gap:1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  nav ul.open{display:flex}
+  nav .menu-toggle{display:flex}
+  .products,.steps,.reviews{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  .btn-outline{margin-left:0;margin-top:.75rem}
+  .hero .btn-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+  .newsletter-form{flex-direction:column}
+  .footer-bottom{flex-direction:column;gap:1rem}
+  section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Mobile<span>Kinetic</span></a>
+  <ul id="navMenu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+  <svg class="mobile-art" viewBox="0 0 200 400" fill="none" stroke="currentColor" stroke-width="1.5">
+    <line x1="100" y1="0" x2="100" y2="80"/>
+    <line x1="40" y1="80" x2="160" y2="80"/>
+    <line x1="40" y1="80" x2="40" y2="140"/>
+    <line x1="160" y1="80" x2="160" y2="130"/>
+    <circle cx="40" cy="155" r="18" fill="#C4654A" stroke="none" opacity=".4"/>
+    <line x1="160" y1="130" x2="120" y2="130"/>
+    <line x1="120" y1="130" x2="120" y2="190"/>
+    <line x1="200" y1="130" x2="160" y2="130"/>
+    <line x1="200" y1="130" x2="200" y2="170"/>
+    <circle cx="120" cy="205" r="14" fill="#2A9D8F" stroke="none" opacity=".4"/>
+    <circle cx="200" cy="185" r="12" fill="#E9C46A" stroke="none" opacity=".4"/>
+  </svg>
+  <div class="hero-content fade-in">
+    <h1>Art That <em>Breathes</em> With the Air</h1>
+    <p>Handcrafted kinetic mobiles that transform any space into a living gallery. Sculptural balance meets effortless motion.</p>
+    <div class="btn-wrap">
+      <a href="#collection" class="btn btn-primary">Explore Collection</a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-visual fade-in">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="dot dot-1"></div>
+      <div class="dot dot-2"></div>
+      <div class="dot dot-3"></div>
+    </div>
+    <div class="about-text fade-in">
+      <span class="section-label">The Art of Motion</span>
+      <h2 class="section-title">What Is a Kinetic Mobile?</h2>
+      <p class="section-subtitle">Born from the mid-century vision of Alexander Calder, kinetic mobiles are suspended sculptures that move with the gentlest air currents—turning any room into a living, breathing work of art.</p>
+      <p>Each Mobile Kinetic piece is hand-balanced from powder-coated steel, aluminum, and sustainably sourced hardwood. No motors, no batteries—just pure physics and timeless design. They respond to your environment: a door opening, a breeze through a window, even your movement through the room. Every moment is different.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="container">
+    <span class="section-label fade-in">Featured Collection</span>
+    <h2 class="section-title fade-in">Pieces in Motion</h2>
+    <p class="section-subtitle fade-in">Each mobile is meticulously hand-balanced in our Portland studio. No two pieces move exactly alike.</p>
+    <div class="products">
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#fdf6f0,#f0e6db)">
+          <svg viewBox="0 0 120 120"><circle cx="35" cy="50" r="20" fill="#C4654A" opacity=".6"/><circle cx="80" cy="65" r="15" fill="#2A9D8F" opacity=".5"/><line x1="60" y1="10" x2="60" y2="40" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="40" x2="85" y2="40" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="40" x2="35" y2="50" stroke="#1A1A1A" stroke-width="1"/><line x1="85" y1="40" x2="80" y2="55" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Aria</div>
+          <div class="product-desc">Delicate arcs in terracotta and teal. Spans 24" wide—perfect above a reading nook.</div>
+          <div class="product-price">$285</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#f0f5f4,#dbe8e5)">
+          <svg viewBox="0 0 120 120"><circle cx="40" cy="55" r="18" fill="#2A9D8F" opacity=".6"/><circle cx="85" cy="45" r="12" fill="#E9C46A" opacity=".6"/><circle cx="65" cy="80" r="10" fill="#C4654A" opacity=".4"/><line x1="60" y1="8" x2="60" y2="35" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="35" x2="90" y2="35" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Zenith</div>
+          <div class="product-desc">A three-tier cascade of balanced forms. Statement piece for entryways and high ceilings.</div>
+          <div class="product-price">$340</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#fdf8ee,#f5edda)">
+          <svg viewBox="0 0 120 120"><circle cx="50" cy="60" r="22" fill="#E9C46A" opacity=".5"/><circle cx="80" cy="50" r="10" fill="#1A1A1A" opacity=".2"/><line x1="60" y1="5" x2="60" y2="38" stroke="#1A1A1A" stroke-width="1"/><line x1="40" y1="38" x2="85" y2="38" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Solstice</div>
+          <div class="product-desc">Warm mustard and matte black discs orbit in slow, meditative rhythm.</div>
+          <div class="product-price">$310</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#f5f0f0,#ebe3e0)">
+          <svg viewBox="0 0 120 120"><rect x="30" y="45" width="25" height="25" rx="4" fill="#C4654A" opacity=".5" transform="rotate(15 42 57)"/><circle cx="80" cy="55" r="16" fill="#2A9D8F" opacity=".4"/><line x1="60" y1="5" x2="60" y2="35" stroke="#1A1A1A" stroke-width="1"/><line x1="38" y1="35" x2="82" y2="35" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Equinox</div>
+          <div class="product-desc">Geometric tension meets organic flow. Angular forms dance with curved counterweights.</div>
+          <div class="product-price">$395</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#f0f3f5,#dce4e8)">
+          <svg viewBox="0 0 120 120"><circle cx="45" cy="50" r="12" fill="#1A1A1A" opacity=".25"/><circle cx="75" cy="65" r="18" fill="#2A9D8F" opacity=".45"/><circle cx="55" cy="85" r="8" fill="#E9C46A" opacity=".5"/><line x1="58" y1="5" x2="58" y2="32" stroke="#1A1A1A" stroke-width="1"/><line x1="38" y1="32" x2="80" y2="32" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Drift</div>
+          <div class="product-desc">Minimalist palette in teal and charcoal. Compact 18" span for bedrooms and offices.</div>
+          <div class="product-price">$225</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img" style="background:linear-gradient(135deg,#fdf5f2,#f2e5de)">
+          <svg viewBox="0 0 120 120"><circle cx="35" cy="55" r="14" fill="#C4654A" opacity=".5"/><circle cx="70" cy="45" r="10" fill="#E9C46A" opacity=".6"/><circle cx="90" cy="70" r="16" fill="#2A9D8F" opacity=".35"/><circle cx="55" cy="80" r="8" fill="#1A1A1A" opacity=".15"/><line x1="60" y1="5" x2="60" y2="30" stroke="#1A1A1A" stroke-width="1"/><line x1="30" y1="30" x2="92" y2="30" stroke="#1A1A1A" stroke-width="1"/></svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Constellation</div>
+          <div class="product-desc">Our most complex piece—four tiers of color and form. A true centerpiece for large spaces.</div>
+          <div class="product-price">$485</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <span class="section-label fade-in">How It Works</span>
+    <h2 class="section-title fade-in">From Studio to Ceiling</h2>
+    <p class="section-subtitle fade-in" style="margin:0 auto">Simple process. Extraordinary result.</p>
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        </div>
+        <div class="step-num">01</div>
+        <h3>Browse & Choose</h3>
+        <p>Explore our curated collection of kinetic mobiles. Each piece is photographed and filmed in motion so you know exactly what you're getting.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <div class="step-num">02</div>
+        <h3>Customize</h3>
+        <p>Select your color palette, scale, and materials. Want it wider? Different hues? Our artisans work with you to make it yours.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+        </div>
+        <div class="step-num">03</div>
+        <h3>Delivered & Hung</h3>
+        <p>Your mobile arrives in a custom crate with a ceiling hook, monofilament line, and simple instructions. Hung in minutes, admired for years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <span class="section-label fade-in">What People Say</span>
+    <h2 class="section-title fade-in">Living With Motion</h2>
+    <p class="section-subtitle fade-in">Our collectors share their experiences.</p>
+    <div class="reviews">
+      <div class="review fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"I hung the Aria above my dining table and it completely transformed the room. Guests always stop and stare—it's mesmerizing to watch during dinner."</p>
+        <div class="review-author">Sarah Chen</div>
+        <div class="review-loc">Brooklyn, NY</div>
+      </div>
+      <div class="review fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"The craftsmanship is extraordinary. You can feel the balance is perfect—the slightest breeze from an open window sets it in motion for hours. It's like having a living sculpture."</p>
+        <div class="review-author">Marcus Lindqvist</div>
+        <div class="review-loc">Portland, OR</div>
+      </div>
+      <div class="review fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Bought Constellation for our office lobby. Clients always comment on it. It's calming, beautiful, and surprisingly affordable for a statement piece of this caliber."</p>
+        <div class="review-author">Diana Morales</div>
+        <div class="review-loc">Austin, TX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <span class="section-label fade-in">Stay in the Loop</span>
+    <h2 class="section-title fade-in">New Pieces, Studio Stories</h2>
+    <p class="section-subtitle fade-in">Join our newsletter for early access to new mobiles, behind-the-scenes process videos, and collector stories.</p>
+    <form class="newsletter-form fade-in" onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--teal);font-size:.95rem\'>✓ You\'re on the list. Welcome!</p>'">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="footer-bottom">
+      <span>© 2026 Mobile Kinetic. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.querySelector('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+
+// Mobile menu
+document.getElementById('menuToggle').addEventListener('click',()=>{document.getElementById('navMenu').classList.toggle('open')});
+document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navMenu').classList.remove('open')}));
+
+// Fade in on scroll
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
