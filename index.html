@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mobile Kinetic — Kinetic Art Mobiles</title>
 <meta name="description" content="Handcrafted kinetic art mobiles inspired by Calder. Sculptural balance, effortless motion.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +19,27 @@ html{scroll-behavior:smooth}
 body{font-family:var(--font-body);color:var(--black);background:var(--white);line-height:1.6;overflow-x:hidden}
 h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;line-height:1.2}
 a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
+
+/* LOADING */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-mobile{width:100px;height:120px;position:relative}
+.loader-line{position:absolute;background:var(--white);opacity:.4}
+.l-v{width:1px;left:50%;top:0;height:40px;animation:growDown .8s ease-out forwards}
+.l-h{width:60px;height:1px;left:20px;top:40px;animation:growRight .6s .8s ease-out forwards;transform:scaleX(0);transform-origin:center}
+.l-d1{width:1px;height:30px;left:20px;top:40px;animation:growDown .5s 1.4s ease-out forwards;transform:scaleY(0);transform-origin:top}
+.l-d2{width:1px;height:25px;right:20px;top:40px;animation:growDown .5s 1.4s ease-out forwards;transform:scaleY(0);transform-origin:top}
+.loader-circle{position:absolute;border-radius:50%;animation:fadeScale .4s ease-out forwards;transform:scale(0)}
+.lc1{width:24px;height:24px;background:var(--terracotta);left:8px;top:70px;animation-delay:1.9s}
+.lc2{width:18px;height:18px;background:var(--teal);right:11px;top:65px;animation-delay:2.1s}
+.loader-text{color:rgba(255,255,255,.3);font-family:var(--font-heading);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-top:2rem;animation:fadeIn 1s 1.5s forwards;opacity:0}
+@keyframes growDown{to{transform:scaleY(1)}}
+@keyframes growRight{to{transform:scaleX(1)}}
+@keyframes fadeScale{to{transform:scale(1)}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* CURSOR TRAIL */
+.trail-dot{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9998;transition:transform .1s,opacity .5s;opacity:0}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s,box-shadow .4s}
@@ -39,26 +58,32 @@ nav .menu-toggle span{width:24px;height:2px;background:var(--black);transition:t
 .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;margin-bottom:1.25rem;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--terracotta)}
 .hero p{font-size:1.15rem;color:var(--gray);max-width:520px;margin:0 auto 2.5rem;font-weight:300}
-.btn{display:inline-block;padding:.9rem 2.4rem;border-radius:50px;font-family:var(--font-heading);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .35s}
+.btn{display:inline-block;padding:.9rem 2.4rem;border-radius:50px;font-family:var(--font-heading);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .35s;position:relative;overflow:hidden}
 .btn-primary{background:var(--black);color:var(--white)}
 .btn-primary:hover{background:var(--terracotta);transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,101,74,.25)}
 .btn-outline{border:2px solid var(--black);color:var(--black);margin-left:1rem}
 .btn-outline:hover{background:var(--black);color:var(--white)}
 
+/* INTERACTIVE MOBILE SVG */
+.hero-mobile{position:absolute;right:8%;top:12%;width:220px;height:380px;z-index:1;opacity:.25}
+.mobile-arm{transform-origin:top center;transition:transform .3s ease-out}
+
 /* FLOATING SHAPES */
 .shapes{position:absolute;inset:0;pointer-events:none;z-index:1}
-.shape{position:absolute;border-radius:50%;opacity:.12}
+.shape{position:absolute;border-radius:50%;opacity:.1}
 .shape-1{width:350px;height:350px;background:var(--terracotta);top:-80px;right:-60px;animation:float1 8s ease-in-out infinite}
 .shape-2{width:200px;height:200px;background:var(--teal);bottom:10%;left:-40px;animation:float2 10s ease-in-out infinite}
 .shape-3{width:120px;height:120px;background:var(--mustard);top:30%;left:15%;animation:float3 7s ease-in-out infinite}
 .shape-4{width:80px;height:80px;background:var(--teal);bottom:20%;right:10%;animation:float1 9s ease-in-out infinite reverse}
-
-/* MOBILE WIRE SVG */
-.mobile-art{position:absolute;right:5%;top:15%;width:180px;opacity:.18;animation:sway 6s ease-in-out infinite;transform-origin:top center;z-index:1}
 @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
 @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-20px)}}
 @keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,-25px)}}
-@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* SCROLL INDICATOR */
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:2;opacity:.4}
+.scroll-hint .line{width:1px;height:40px;background:var(--black);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-hint span{font-size:.65rem;text-transform:uppercase;letter-spacing:.2em}
 
 /* SECTIONS */
 section{padding:6rem 2rem}
@@ -83,30 +108,60 @@ section{padding:6rem 2rem}
 .about-text .section-subtitle{margin-bottom:1.5rem}
 .about-text p{color:var(--gray);font-weight:300;line-height:1.8}
 
+/* COLOR BUILDER */
+.builder{background:var(--white);text-align:center}
+.builder .section-subtitle{margin:0 auto 3rem}
+.builder-canvas{max-width:500px;margin:0 auto 2rem;position:relative}
+.builder-mobile{width:100%;height:350px}
+.color-pickers{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.color-pick{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.color-pick label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gray)}
+.color-pick input[type="color"]{-webkit-appearance:none;border:2px solid var(--light-gray);border-radius:50%;width:50px;height:50px;cursor:pointer;padding:0;overflow:hidden}
+.color-pick input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+.color-pick input[type="color"]::-webkit-color-swatch{border:none;border-radius:50%}
+.builder-hint{font-size:.85rem;color:var(--gray);font-style:italic}
+
 /* COLLECTION */
-.collection{text-align:center}
+.collection{background:var(--cream);text-align:center}
 .collection .section-subtitle{margin:0 auto 3rem}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.product-card{background:var(--cream);border-radius:16px;overflow:hidden;transition:transform .4s,box-shadow .4s;cursor:pointer}
+.product-card{background:var(--white);border-radius:16px;overflow:hidden;transition:transform .4s,box-shadow .4s;cursor:pointer;position:relative}
 .product-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.08)}
 .product-img{height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .product-img svg{width:120px;height:120px;opacity:.6;transition:transform .6s}
 .product-card:hover .product-img svg{transform:scale(1.1) rotate(5deg)}
+/* 3D TILT */
+.product-card{transform-style:preserve-3d;perspective:1000px}
 .product-info{padding:1.5rem}
 .product-name{font-family:var(--font-heading);font-size:1.15rem;font-weight:600;margin-bottom:.35rem}
 .product-desc{font-size:.85rem;color:var(--gray);margin-bottom:.75rem;font-weight:300}
 .product-price{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--terracotta)}
+.product-badge{position:absolute;top:1rem;right:1rem;background:var(--terracotta);color:var(--white);font-size:.7rem;font-weight:600;padding:.35rem .75rem;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+
+/* SIZE COMPARISON */
+.size-section{background:var(--white);text-align:center}
+.size-section .section-subtitle{margin:0 auto 3rem}
+.size-viz{max-width:800px;margin:0 auto;display:flex;align-items:flex-end;justify-content:center;gap:3rem;padding:2rem 0}
+.size-item{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.size-item .figure{position:relative;display:flex;flex-direction:column;align-items:center}
+.size-item .person{width:2px;background:var(--light-gray);margin-bottom:.5rem;border-radius:1px;position:relative}
+.size-item .person::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--light-gray)}
+.size-item .mobile-rep{border-bottom:2px solid var(--black);position:relative;margin-bottom:.5rem}
+.size-item .mobile-rep::before{content:'';position:absolute;top:-100%;left:50%;width:1px;height:100%;background:var(--black);opacity:.3}
+.size-name{font-family:var(--font-heading);font-size:.85rem;font-weight:600}
+.size-dim{font-size:.75rem;color:var(--gray)}
 
 /* HOW IT WORKS */
 .how{background:var(--black);color:var(--white)}
 .how .section-label{color:var(--mustard)}
 .how .section-subtitle{color:rgba(255,255,255,.5)}
 .how .container{text-align:center}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:16%;right:16%;height:1px;background:rgba(255,255,255,.08)}
 .step-num{font-family:var(--font-heading);font-size:3.5rem;font-weight:700;opacity:.15;margin-bottom:.5rem}
 .step h3{font-size:1.15rem;margin-bottom:.6rem}
 .step p{font-size:.9rem;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7}
-.step-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:2px solid rgba(255,255,255,.15)}
+.step-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03)}
 .step-icon svg{width:24px;height:24px;stroke:var(--mustard);fill:none;stroke-width:1.5}
 
 /* TESTIMONIALS */
@@ -121,7 +176,17 @@ section{padding:6rem 2rem}
 .review-author{font-family:var(--font-heading);font-weight:600;font-size:.85rem}
 .review-loc{font-size:.78rem;color:var(--gray);font-weight:300}
 
-/* FOOTER / NEWSLETTER */
+/* MATERIALS */
+.materials{background:var(--white);text-align:center}
+.materials .section-subtitle{margin:0 auto 3rem}
+.material-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:900px;margin:0 auto}
+.material-item{padding:2rem 1rem;border-radius:12px;background:var(--cream);transition:transform .3s}
+.material-item:hover{transform:translateY(-4px)}
+.material-item .mat-icon{font-size:2rem;margin-bottom:.75rem}
+.material-item h4{font-size:.9rem;font-family:var(--font-heading);margin-bottom:.35rem}
+.material-item p{font-size:.78rem;color:var(--gray);font-weight:300}
+
+/* FOOTER */
 footer{background:var(--black);color:var(--white);padding:5rem 2rem 2rem;text-align:center}
 footer .section-label{color:var(--teal)}
 footer .section-title{color:var(--white)}
@@ -140,38 +205,62 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
 /* FADE IN */
 .fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-left{opacity:0;transform:translateX(-40px);transition:all .8s ease}
+.fade-in-left.visible{opacity:1;transform:translateX(0)}
+.fade-in-right{opacity:0;transform:translateX(40px);transition:all .8s ease}
+.fade-in-right.visible{opacity:1;transform:translateX(0)}
 
 /* RESPONSIVE */
 @media(max-width:900px){
   .products,.steps,.reviews{grid-template-columns:1fr 1fr}
   .about .container{grid-template-columns:1fr}
   .about-visual{height:280px}
+  .material-grid{grid-template-columns:repeat(2,1fr)}
+  .size-viz{flex-wrap:wrap;gap:2rem}
 }
 @media(max-width:640px){
   nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,250,248,.98);flex-direction:column;padding:1.5rem 2rem;gap:1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.08)}
   nav ul.open{display:flex}
   nav .menu-toggle{display:flex}
-  .products,.steps,.reviews{grid-template-columns:1fr}
+  .products,.steps,.reviews,.material-grid{grid-template-columns:1fr}
   .hero h1{font-size:2.2rem}
   .btn-outline{margin-left:0;margin-top:.75rem}
-  .hero .btn-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+  .hero .btn-wrap{display:flex;flex-direction:column;align-items:center;gap:.5rem}
   .newsletter-form{flex-direction:column}
   .footer-bottom{flex-direction:column;gap:1rem}
   section{padding:4rem 1.5rem}
+  .scroll-hint{display:none}
+  .hero-mobile{display:none}
+  .color-pickers{gap:1rem}
 }
 </style>
 </head>
 <body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-mobile">
+    <div class="loader-line l-v"></div>
+    <div class="loader-line l-h"></div>
+    <div class="loader-line l-d1"></div>
+    <div class="loader-line l-d2"></div>
+    <div class="loader-circle lc1"></div>
+    <div class="loader-circle lc2"></div>
+  </div>
+  <div class="loader-text">Balancing art...</div>
+</div>
+
+<!-- CURSOR TRAIL DOTS (created by JS) -->
 
 <!-- NAV -->
 <nav>
   <a href="#" class="logo">Mobile<span>Kinetic</span></a>
   <ul id="navMenu">
     <li><a href="#about">About</a></li>
+    <li><a href="#builder">Builder</a></li>
     <li><a href="#collection">Collection</a></li>
-    <li><a href="#how">How It Works</a></li>
+    <li><a href="#how">Process</a></li>
     <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#footer">Contact</a></li>
   </ul>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -186,33 +275,50 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
     <div class="shape shape-3"></div>
     <div class="shape shape-4"></div>
   </div>
-  <svg class="mobile-art" viewBox="0 0 200 400" fill="none" stroke="currentColor" stroke-width="1.5">
-    <line x1="100" y1="0" x2="100" y2="80"/>
-    <line x1="40" y1="80" x2="160" y2="80"/>
-    <line x1="40" y1="80" x2="40" y2="140"/>
-    <line x1="160" y1="80" x2="160" y2="130"/>
-    <circle cx="40" cy="155" r="18" fill="#C4654A" stroke="none" opacity=".4"/>
-    <line x1="160" y1="130" x2="120" y2="130"/>
-    <line x1="120" y1="130" x2="120" y2="190"/>
-    <line x1="200" y1="130" x2="160" y2="130"/>
-    <line x1="200" y1="130" x2="200" y2="170"/>
-    <circle cx="120" cy="205" r="14" fill="#2A9D8F" stroke="none" opacity=".4"/>
-    <circle cx="200" cy="185" r="12" fill="#E9C46A" stroke="none" opacity=".4"/>
+
+  <!-- INTERACTIVE MOBILE - responds to mouse -->
+  <svg class="hero-mobile" id="heroMobile" viewBox="0 0 240 400">
+    <line x1="120" y1="0" x2="120" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+    <g class="mobile-arm" id="arm1">
+      <line x1="50" y1="60" x2="190" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+      <g class="mobile-arm" id="arm1a">
+        <line x1="50" y1="60" x2="50" y2="130" stroke="#1A1A1A" stroke-width="1"/>
+        <circle cx="50" cy="148" r="22" fill="#C4654A" opacity=".5"/>
+      </g>
+      <g class="mobile-arm" id="arm1b">
+        <line x1="190" y1="60" x2="190" y2="110" stroke="#1A1A1A" stroke-width="1"/>
+        <line x1="150" y1="110" x2="230" y2="110" stroke="#1A1A1A" stroke-width="1"/>
+        <g class="mobile-arm" id="arm2a">
+          <line x1="150" y1="110" x2="150" y2="170" stroke="#1A1A1A" stroke-width="1"/>
+          <circle cx="150" cy="186" r="18" fill="#2A9D8F" opacity=".5"/>
+        </g>
+        <g class="mobile-arm" id="arm2b">
+          <line x1="230" y1="110" x2="230" y2="155" stroke="#1A1A1A" stroke-width="1"/>
+          <circle cx="230" cy="170" r="14" fill="#E9C46A" opacity=".5"/>
+        </g>
+      </g>
+    </g>
   </svg>
+
   <div class="hero-content fade-in">
     <h1>Art That <em>Breathes</em> With the Air</h1>
     <p>Handcrafted kinetic mobiles that transform any space into a living gallery. Sculptural balance meets effortless motion.</p>
     <div class="btn-wrap">
       <a href="#collection" class="btn btn-primary">Explore Collection</a>
-      <a href="#about" class="btn btn-outline">Learn More</a>
+      <a href="#builder" class="btn btn-outline">Build Your Own</a>
     </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="line"></div>
+    <span>Scroll</span>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="container">
-    <div class="about-visual fade-in">
+    <div class="about-visual fade-in-left">
       <div class="ring ring-1"></div>
       <div class="ring ring-2"></div>
       <div class="ring ring-3"></div>
@@ -220,12 +326,64 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
       <div class="dot dot-2"></div>
       <div class="dot dot-3"></div>
     </div>
-    <div class="about-text fade-in">
+    <div class="about-text fade-in-right">
       <span class="section-label">The Art of Motion</span>
       <h2 class="section-title">What Is a Kinetic Mobile?</h2>
       <p class="section-subtitle">Born from the mid-century vision of Alexander Calder, kinetic mobiles are suspended sculptures that move with the gentlest air currents—turning any room into a living, breathing work of art.</p>
-      <p>Each Mobile Kinetic piece is hand-balanced from powder-coated steel, aluminum, and sustainably sourced hardwood. No motors, no batteries—just pure physics and timeless design. They respond to your environment: a door opening, a breeze through a window, even your movement through the room. Every moment is different.</p>
+      <p>Each Mobile Kinetic piece is hand-balanced from powder-coated steel, aluminum, and sustainably sourced hardwood. No motors, no batteries—just pure physics and timeless design. They respond to your environment: a door opening, a breeze through a window, even your movement through the room.</p>
     </div>
+  </div>
+</section>
+
+<!-- COLOR BUILDER -->
+<section class="builder" id="builder">
+  <div class="container">
+    <span class="section-label fade-in">Interactive</span>
+    <h2 class="section-title fade-in">Design Your Mobile</h2>
+    <p class="section-subtitle fade-in">Pick your colors and watch your creation come to life. Every combination tells a different story.</p>
+
+    <div class="builder-canvas fade-in">
+      <svg class="builder-mobile" viewBox="0 0 500 350" id="builderSvg">
+        <line x1="250" y1="10" x2="250" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+        <!-- Main arm -->
+        <line x1="100" y1="60" x2="400" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+        <!-- Left branch -->
+        <line x1="100" y1="60" x2="100" y2="140" stroke="#1A1A1A" stroke-width="1"/>
+        <circle id="bc1" cx="100" cy="165" r="30" fill="#C4654A" opacity=".65"/>
+        <!-- Center branch -->
+        <line x1="250" y1="60" x2="250" y2="120" stroke="#1A1A1A" stroke-width="1"/>
+        <line x1="190" y1="120" x2="310" y2="120" stroke="#1A1A1A" stroke-width="1"/>
+        <line x1="190" y1="120" x2="190" y2="190" stroke="#1A1A1A" stroke-width="1"/>
+        <circle id="bc2" cx="190" cy="210" r="22" fill="#2A9D8F" opacity=".65"/>
+        <line x1="310" y1="120" x2="310" y2="180" stroke="#1A1A1A" stroke-width="1"/>
+        <circle id="bc3" cx="310" cy="200" r="18" fill="#E9C46A" opacity=".65"/>
+        <!-- Right branch -->
+        <line x1="400" y1="60" x2="400" y2="130" stroke="#1A1A1A" stroke-width="1"/>
+        <circle id="bc4" cx="400" cy="155" r="26" fill="#1A1A1A" opacity=".2"/>
+        <!-- Gentle sway animation -->
+        <animateTransform attributeName="transform" type="rotate" values="-1 250 10;1 250 10;-1 250 10" dur="6s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+
+    <div class="color-pickers fade-in">
+      <div class="color-pick">
+        <input type="color" id="c1" value="#C4654A" onchange="updateColor('bc1',this.value)">
+        <label>Large</label>
+      </div>
+      <div class="color-pick">
+        <input type="color" id="c2" value="#2A9D8F" onchange="updateColor('bc2',this.value)">
+        <label>Medium</label>
+      </div>
+      <div class="color-pick">
+        <input type="color" id="c3" value="#E9C46A" onchange="updateColor('bc3',this.value)">
+        <label>Small</label>
+      </div>
+      <div class="color-pick">
+        <input type="color" id="c4" value="#2D2D2D" onchange="updateColor('bc4',this.value)">
+        <label>Accent</label>
+      </div>
+    </div>
+    <p class="builder-hint fade-in">Pick colors above and watch the mobile update in real-time ↑</p>
   </div>
 </section>
 
@@ -237,9 +395,10 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
     <p class="section-subtitle fade-in">Each mobile is meticulously hand-balanced in our Portland studio. No two pieces move exactly alike.</p>
     <div class="products">
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
+        <div class="product-badge">Bestseller</div>
         <div class="product-img" style="background:linear-gradient(135deg,#fdf6f0,#f0e6db)">
-          <svg viewBox="0 0 120 120"><circle cx="35" cy="50" r="20" fill="#C4654A" opacity=".6"/><circle cx="80" cy="65" r="15" fill="#2A9D8F" opacity=".5"/><line x1="60" y1="10" x2="60" y2="40" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="40" x2="85" y2="40" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="40" x2="35" y2="50" stroke="#1A1A1A" stroke-width="1"/><line x1="85" y1="40" x2="80" y2="55" stroke="#1A1A1A" stroke-width="1"/></svg>
+          <svg viewBox="0 0 120 120"><circle cx="35" cy="50" r="20" fill="#C4654A" opacity=".6"/><circle cx="80" cy="65" r="15" fill="#2A9D8F" opacity=".5"/><line x1="60" y1="10" x2="60" y2="40" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="40" x2="85" y2="40" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
         <div class="product-info">
           <div class="product-name">Aria</div>
@@ -248,7 +407,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
         <div class="product-img" style="background:linear-gradient(135deg,#f0f5f4,#dbe8e5)">
           <svg viewBox="0 0 120 120"><circle cx="40" cy="55" r="18" fill="#2A9D8F" opacity=".6"/><circle cx="85" cy="45" r="12" fill="#E9C46A" opacity=".6"/><circle cx="65" cy="80" r="10" fill="#C4654A" opacity=".4"/><line x1="60" y1="8" x2="60" y2="35" stroke="#1A1A1A" stroke-width="1"/><line x1="35" y1="35" x2="90" y2="35" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
@@ -259,7 +418,8 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
+        <div class="product-badge">New</div>
         <div class="product-img" style="background:linear-gradient(135deg,#fdf8ee,#f5edda)">
           <svg viewBox="0 0 120 120"><circle cx="50" cy="60" r="22" fill="#E9C46A" opacity=".5"/><circle cx="80" cy="50" r="10" fill="#1A1A1A" opacity=".2"/><line x1="60" y1="5" x2="60" y2="38" stroke="#1A1A1A" stroke-width="1"/><line x1="40" y1="38" x2="85" y2="38" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
@@ -270,7 +430,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
         <div class="product-img" style="background:linear-gradient(135deg,#f5f0f0,#ebe3e0)">
           <svg viewBox="0 0 120 120"><rect x="30" y="45" width="25" height="25" rx="4" fill="#C4654A" opacity=".5" transform="rotate(15 42 57)"/><circle cx="80" cy="55" r="16" fill="#2A9D8F" opacity=".4"/><line x1="60" y1="5" x2="60" y2="35" stroke="#1A1A1A" stroke-width="1"/><line x1="38" y1="35" x2="82" y2="35" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
@@ -281,7 +441,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
         <div class="product-img" style="background:linear-gradient(135deg,#f0f3f5,#dce4e8)">
           <svg viewBox="0 0 120 120"><circle cx="45" cy="50" r="12" fill="#1A1A1A" opacity=".25"/><circle cx="75" cy="65" r="18" fill="#2A9D8F" opacity=".45"/><circle cx="55" cy="85" r="8" fill="#E9C46A" opacity=".5"/><line x1="58" y1="5" x2="58" y2="32" stroke="#1A1A1A" stroke-width="1"/><line x1="38" y1="32" x2="80" y2="32" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
@@ -292,7 +452,8 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
-      <div class="product-card fade-in">
+      <div class="product-card fade-in" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)">
+        <div class="product-badge">Limited</div>
         <div class="product-img" style="background:linear-gradient(135deg,#fdf5f2,#f2e5de)">
           <svg viewBox="0 0 120 120"><circle cx="35" cy="55" r="14" fill="#C4654A" opacity=".5"/><circle cx="70" cy="45" r="10" fill="#E9C46A" opacity=".6"/><circle cx="90" cy="70" r="16" fill="#2A9D8F" opacity=".35"/><circle cx="55" cy="80" r="8" fill="#1A1A1A" opacity=".15"/><line x1="60" y1="5" x2="60" y2="30" stroke="#1A1A1A" stroke-width="1"/><line x1="30" y1="30" x2="92" y2="30" stroke="#1A1A1A" stroke-width="1"/></svg>
         </div>
@@ -303,6 +464,37 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="materials">
+  <div class="container">
+    <span class="section-label fade-in">Craftsmanship</span>
+    <h2 class="section-title fade-in">Made to Last Generations</h2>
+    <p class="section-subtitle fade-in">Every material is chosen for beauty, durability, and sustainability.</p>
+    <div class="material-grid">
+      <div class="material-item fade-in">
+        <div class="mat-icon">⚙️</div>
+        <h4>Powder-Coated Steel</h4>
+        <p>Durable, chip-resistant finish in any color you choose</p>
+      </div>
+      <div class="material-item fade-in">
+        <div class="mat-icon">✨</div>
+        <h4>Aircraft Aluminum</h4>
+        <p>Lightweight precision for perfect balance every time</p>
+      </div>
+      <div class="material-item fade-in">
+        <div class="mat-icon">🌿</div>
+        <h4>Sustainable Hardwood</h4>
+        <p>FSC-certified walnut and maple accents</p>
+      </div>
+      <div class="material-item fade-in">
+        <div class="mat-icon">🧵</div>
+        <h4>Monofilament Line</h4>
+        <p>Virtually invisible, rated to 50lbs</p>
+      </div>
     </div>
   </div>
 </section>
@@ -320,7 +512,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
         <div class="step-num">01</div>
         <h3>Browse & Choose</h3>
-        <p>Explore our curated collection of kinetic mobiles. Each piece is photographed and filmed in motion so you know exactly what you're getting.</p>
+        <p>Explore our curated collection or design your own in the builder. Each piece is photographed and filmed in motion.</p>
       </div>
       <div class="step fade-in">
         <div class="step-icon">
@@ -328,7 +520,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
         <div class="step-num">02</div>
         <h3>Customize</h3>
-        <p>Select your color palette, scale, and materials. Want it wider? Different hues? Our artisans work with you to make it yours.</p>
+        <p>Select your color palette, scale, and materials. Our artisans work with you to make it uniquely yours.</p>
       </div>
       <div class="step fade-in">
         <div class="step-icon">
@@ -336,7 +528,7 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
         </div>
         <div class="step-num">03</div>
         <h3>Delivered & Hung</h3>
-        <p>Your mobile arrives in a custom crate with a ceiling hook, monofilament line, and simple instructions. Hung in minutes, admired for years.</p>
+        <p>Arrives in a custom crate with ceiling hook, monofilament line, and simple instructions. Hung in minutes.</p>
       </div>
     </div>
   </div>
@@ -357,13 +549,13 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
       </div>
       <div class="review fade-in">
         <div class="stars">★★★★★</div>
-        <p>"The craftsmanship is extraordinary. You can feel the balance is perfect—the slightest breeze from an open window sets it in motion for hours. It's like having a living sculpture."</p>
+        <p>"The craftsmanship is extraordinary. The slightest breeze from an open window sets it in motion for hours. It's like having a living sculpture."</p>
         <div class="review-author">Marcus Lindqvist</div>
         <div class="review-loc">Portland, OR</div>
       </div>
       <div class="review fade-in">
         <div class="stars">★★★★★</div>
-        <p>"Bought Constellation for our office lobby. Clients always comment on it. It's calming, beautiful, and surprisingly affordable for a statement piece of this caliber."</p>
+        <p>"Bought Constellation for our office lobby. Clients always comment on it. Calming, beautiful, and surprisingly affordable for this caliber."</p>
         <div class="review-author">Diana Morales</div>
         <div class="review-loc">Austin, TX</div>
       </div>
@@ -376,13 +568,13 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
   <div class="container">
     <span class="section-label fade-in">Stay in the Loop</span>
     <h2 class="section-title fade-in">New Pieces, Studio Stories</h2>
-    <p class="section-subtitle fade-in">Join our newsletter for early access to new mobiles, behind-the-scenes process videos, and collector stories.</p>
-    <form class="newsletter-form fade-in" onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--teal);font-size:.95rem\'>✓ You\'re on the list. Welcome!</p>'">
+    <p class="section-subtitle fade-in">Join our newsletter for early access to new mobiles and behind-the-scenes process videos.</p>
+    <form class="newsletter-form fade-in" onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--teal);font-size:.95rem;padding:.85rem 0\'>✓ You\'re on the list. Welcome!</p>'">
       <input type="email" placeholder="Your email address" required>
       <button type="submit">Subscribe</button>
     </form>
     <div class="footer-bottom">
-      <span>© 2026 Mobile Kinetic. All rights reserved.</span>
+      <span>© 2026 Mobile Kinetic. Handcrafted in Portland, OR.</span>
       <div class="footer-links">
         <a href="#">Instagram</a>
         <a href="#">Pinterest</a>
@@ -394,17 +586,87 @@ footer .section-subtitle{color:rgba(255,255,255,.45);margin:0 auto 2rem}
 </footer>
 
 <script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 2800);
+});
+
 // Nav scroll
-const nav=document.querySelector('nav');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
 
 // Mobile menu
-document.getElementById('menuToggle').addEventListener('click',()=>{document.getElementById('navMenu').classList.toggle('open')});
-document.querySelectorAll('#navMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navMenu').classList.remove('open')}));
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('navMenu').classList.toggle('open');
+});
+document.querySelectorAll('#navMenu a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navMenu').classList.remove('open');
+}));
 
-// Fade in on scroll
-const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.15});
-document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+// Fade in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in,.fade-in-left,.fade-in-right').forEach(el => observer.observe(el));
+
+// Interactive hero mobile - responds to mouse
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
+  const arm1 = document.getElementById('arm1');
+  const arm1b = document.getElementById('arm1b');
+  if (arm1) arm1.style.transform = 'rotate(' + (x * 3) + 'deg)';
+  if (arm1b) arm1b.style.transform = 'rotate(' + (-x * 5) + 'deg)';
+});
+
+// Cursor trail
+const trailColors = ['#C4654A', '#2A9D8F', '#E9C46A'];
+const trailDots = [];
+for (let i = 0; i < 6; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'trail-dot';
+  dot.style.background = trailColors[i % 3];
+  dot.style.width = (8 - i) + 'px';
+  dot.style.height = (8 - i) + 'px';
+  document.body.appendChild(dot);
+  trailDots.push({ el: dot, x: 0, y: 0 });
+}
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+function animateTrail() {
+  let x = mouseX, y = mouseY;
+  trailDots.forEach((dot, i) => {
+    const dx = x - dot.x;
+    const dy = y - dot.y;
+    dot.x += dx * (0.3 - i * 0.03);
+    dot.y += dy * (0.3 - i * 0.03);
+    dot.el.style.left = dot.x + 'px';
+    dot.el.style.top = dot.y + 'px';
+    dot.el.style.opacity = 0.4 - (i * 0.06);
+    x = dot.x;
+    y = dot.y;
+  });
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// Color builder
+function updateColor(id, color) {
+  const el = document.getElementById(id);
+  if (el) el.setAttribute('fill', color);
+}
+
+// 3D tilt on product cards
+function tiltCard(e, card) {
+  const rect = card.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  card.style.transform = 'perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-8px)';
+}
+function resetTilt(card) {
+  card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
+}
 </script>
 </body>
 </html>
